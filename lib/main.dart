@@ -8,27 +8,36 @@ void main() {
   runApp(MainApp());
 }
 
-class MainApp extends StatelessWidget {
-  MainApp({super.key});
+class MainApp extends StatefulWidget {
+  const MainApp({super.key});
+
+  @override
+  State<MainApp> createState() => _MainAppState();
+}
+
+class _MainAppState extends State<MainApp> {
   final _counterCubit = CounterCubit();
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => CounterCubit(),
-      child: MaterialApp(
-        routes: {
-          '/': (context) => BlocProvider.value(value: _counterCubit, child: HomeScreen()),
-          '/second': (context) => BlocProvider.value(
-            value: _counterCubit,
-            child: SecondScreen(title: 'Second'),
-          ),
-          '/third': (context) => BlocProvider.value(
-            value: _counterCubit,
-            child: SecondScreen(title: 'Third'),
-          ),
-        },
-      ),
+    return MaterialApp(
+      routes: {
+        '/': (context) => BlocProvider.value(value: _counterCubit, child: HomeScreen()),
+        '/second': (context) => BlocProvider.value(
+          value: _counterCubit,
+          child: SecondScreen(title: 'Second'),
+        ),
+        '/third': (context) => BlocProvider.value(
+          value: _counterCubit,
+          child: SecondScreen(title: 'Third'),
+        ),
+      },
     );
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _counterCubit.close();
   }
 }

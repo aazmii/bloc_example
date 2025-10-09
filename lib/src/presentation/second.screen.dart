@@ -1,13 +1,15 @@
-import 'package:bloc_example/src/counter.cubit.dart';
+import 'package:bloc_example/src/logic/cubit/counter.cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
-
+class SecondScreen extends StatelessWidget {
+  const SecondScreen({super.key, this.title});
+  final String? title;
   @override
   Widget build(BuildContext context) {
+    // return Scaffold(appBar: AppBar());
     return Scaffold(
+      appBar: AppBar(title: Text(title ?? '')),
       body: Center(
         child: BlocConsumer<CounterCubit, CounterState>(
           builder: (context, state) {

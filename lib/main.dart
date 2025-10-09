@@ -1,5 +1,5 @@
-import 'package:bloc_example/src/counter.cubit.dart';
-import 'package:bloc_example/src/home.screen.dart';
+import 'package:bloc_example/src/logic/cubit/counter.cubit.dart';
+import 'package:bloc_example/src/presentation/home.screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -12,8 +12,8 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<CounterCubit>(
-      create: (BuildContext context) => CounterCubit(),
+    return BlocProvider(
+      create: (context) => CounterCubit(),
       child: MaterialApp(home: HomeScreen()),
     );
   }

@@ -11,15 +11,25 @@ class SecondScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(title ?? '')),
       body: Center(
-        child: BlocConsumer<CounterCubit, CounterState>(
-          builder: (context, state) {
-            return Text(state.counterValue.toString());
-          },
-          listener: (context, state) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(state.hasIncremented ?? false ? 'Incremented ' : 'Decremented')));
-          },
+        child: Column(
+          children: [
+            BlocConsumer<CounterCubit, CounterState>(
+              builder: (context, state) {
+                return Text(state.counterValue.toString());
+              },
+              listener: (context, state) {
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(state.hasIncremented ?? false ? 'Incremented ' : 'Decremented')));
+              },
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.of(context).pushNamed('/third');
+              },
+              child: Text('Navigate to 3rd screen'),
+            ),
+          ],
         ),
       ),
       floatingActionButton: Row(

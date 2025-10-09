@@ -1,5 +1,4 @@
 import 'package:bloc_example/src/logic/cubit/counter.cubit.dart';
-import 'package:bloc_example/src/presentation/second.screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -26,18 +25,9 @@ class HomeScreen extends StatelessWidget {
           ),
           ElevatedButton(
             onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => BlocProvider.value(
-                    // value: CounterCubit(),// wrong to provide new instance
-                    value: BlocProvider.of<CounterCubit>(context),
-                    // value: context.read<CounterCubit>(),
-                    child: SecondScreen(title: 'Second Screen'),
-                  ),
-                ),
-              );
+              Navigator.of(context).pushNamed('/second');
             },
-            child: Text('Navigate'),
+            child: Text('Navigate to 2nd screen'),
           ),
         ],
       ),
